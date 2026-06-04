@@ -1,0 +1,92 @@
+.card {
+  background-color: var(--bg-main);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(209, 33, 43, 0.03) 0%, rgba(209, 33, 43, 0) 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+a.card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(209, 33, 43, 0.2);
+}
+
+a.card:hover::before {
+  opacity: 1;
+}
+
+.icon {
+  margin-bottom: 2rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  transition: transform var(--transition-fast);
+}
+
+a.card:hover .icon {
+  transform: scale(1.05);
+}
+
+.defaultIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  color: var(--text-muted);
+  flex-grow: 1;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.linkArrow {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: auto;
+  gap: 0.5rem;
+  transition: gap var(--transition-fast);
+}
+
+a.card:hover .linkArrow {
+  gap: 0.75rem;
+}
+
+.linkArrow svg {
+  width: 20px;
+  height: 20px;
+}

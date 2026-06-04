@@ -1,0 +1,613 @@
+/* ============================================
+   HOMEPAGE — HERO
+   ============================================ */
+
+.hero {
+  position: relative;
+  min-height: calc(92vh - 77px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroImage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(6, 9, 15, 0.85) 0%,
+    rgba(6, 9, 15, 0.65) 55%,
+    rgba(6, 9, 15, 0.35) 100%
+  );
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  padding: 100px 32px;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.heroEyebrow {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.heroEyebrow::before {
+  background: rgba(255, 255, 255, 0.5) !important;
+}
+
+.heroTitle {
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.heroTitleAccent {
+  background: linear-gradient(135deg, #ff4b55 0%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heroSubtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 560px;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.heroActions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.heroTrustpilot {
+  margin-top: 2.5rem;
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+  opacity: 0;
+  display: inline-flex;
+}
+
+.heroTrustpilot a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-full);
+  color: white;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+  backdrop-filter: blur(8px);
+}
+
+.heroTrustpilot a:hover {
+  background: rgba(0, 182, 122, 0.15); /* Subtle trustpilot green */
+  border-color: #00b67a;
+  transform: translateY(-2px);
+}
+
+.heroTrustpilot span {
+  opacity: 0.8;
+}
+
+.heroTrustpilot strong {
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.5;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.scrollDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+/* ============================================
+   STATS BAR
+   ============================================ */
+
+.statsBar {
+  background: var(--bg-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.statsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+  gap: 0;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  gap: 0.2rem;
+}
+
+.statNum {
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.statDivider {
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.statPhone {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--primary) !important;
+  letter-spacing: -0.01em;
+  transition: color var(--transition-fast);
+}
+
+.statPhone:hover {
+  color: #ff4b55 !important;
+}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+
+.sectionHeader {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+
+.sectionSubtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* ============================================
+   SERVICES GRID
+   ============================================ */
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.serviceCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.serviceCard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--primary-light) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.serviceCard::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary) 0%, #ff4b55 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-normal);
+}
+
+.serviceCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(209, 33, 43, 0.2);
+}
+
+.serviceCard:hover::before { opacity: 1; }
+.serviceCard:hover::after { transform: scaleX(1); }
+
+.serviceCardIcon {
+  width: 56px;
+  height: 56px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  transition: all var(--transition-normal);
+}
+
+.serviceCardIcon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.serviceCard:hover .serviceCardIcon {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.05);
+}
+
+.serviceCardTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
+}
+
+.serviceCardText {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+}
+
+.serviceCardArrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: auto;
+  transition: gap var(--transition-fast);
+}
+
+.serviceCard:hover .serviceCardArrow {
+  gap: 0.75rem;
+}
+
+/* ============================================
+   TRUST SECTION
+   ============================================ */
+
+.trustSection {
+  background: var(--bg-light);
+}
+
+.trustGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.trustCard {
+  background: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  transition: all var(--transition-normal);
+}
+
+.trustCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.trustIcon {
+  width: 48px;
+  height: 48px;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trustIcon svg { width: 24px; height: 24px; }
+
+.trustLabel {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-main);
+}
+
+.trustSublabel {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ============================================
+   SPLIT SECTION (About snippet)
+   ============================================ */
+
+.splitSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.splitImage {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  aspect-ratio: 4/3;
+}
+
+.splitImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.splitImage:hover img {
+  transform: scale(1.03);
+}
+
+.splitImageBadge {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  background: rgba(6, 9, 15, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.splitImageBadge span {
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.splitImageBadge span:first-child {
+  color: var(--primary);
+}
+
+.splitContent h2 {
+  margin-bottom: 1.25rem;
+}
+
+.splitChecklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.75rem 0 2.5rem;
+}
+
+.checklistItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.checklistItem svg {
+  color: var(--primary);
+  flex-shrink: 0;
+  background: var(--primary-light);
+  border-radius: 50%;
+  padding: 2px;
+  width: 24px;
+  height: 24px;
+}
+
+/* ============================================
+   FINAL CTA SECTION
+   ============================================ */
+
+.ctaSection {
+  background: var(--bg-dark);
+  padding: 96px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaSection::before {
+  content: '';
+  position: absolute;
+  top: -200px; right: -200px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(209, 33, 43, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.ctaContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+}
+
+.ctaEyebrow {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.ctaEyebrow::before {
+  background: rgba(255, 255, 255, 0.3) !important;
+}
+
+.ctaTitle {
+  color: #ffffff !important;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.ctaSubtitle {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.ctaActions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+.ctaPhone {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+}
+
+.ctaPhone:hover { opacity: 0.85; }
+
+.ctaPhoneIcon {
+  width: 56px;
+  height: 56px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  animation: pulse-red 2.5s ease-in-out infinite;
+}
+
+.ctaPhone span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.ctaPhone small {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ctaPhone span + span {
+  /* The number */
+}
+
+.ctaPhone > span:last-child > *:last-child {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .servicesGrid { grid-template-columns: repeat(3, 1fr); }
+  .trustGrid { grid-template-columns: repeat(2, 1fr); }
+  .statItem { padding: 1.5rem 2rem; }
+}
+
+@media (max-width: 960px) {
+  .servicesGrid { grid-template-columns: repeat(2, 1fr); }
+  .splitSection { grid-template-columns: 1fr; gap: 3rem; }
+  .splitImage { aspect-ratio: 16/9; }
+  .ctaContent { flex-direction: column; align-items: flex-start; gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .hero { min-height: 85vh; }
+  .heroContent { padding: 80px 20px; }
+  .heroTitle { font-size: 3rem; }
+  .statsContainer { flex-wrap: wrap; gap: 0; }
+  .statItem { padding: 1.25rem 1.5rem; }
+  .statDivider { display: none; }
+}
+
+@media (max-width: 640px) {
+  .servicesGrid { grid-template-columns: 1fr; }
+  .trustGrid { grid-template-columns: 1fr; }
+  .heroActions { flex-direction: column; }
+  .ctaActions { flex-direction: column; align-items: flex-start; }
+}

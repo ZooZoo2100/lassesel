@@ -1,0 +1,225 @@
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+.header {
+  background-color: rgba(255, 255, 255, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: box-shadow var(--transition-normal), background-color var(--transition-normal);
+}
+
+.topAccent {
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary) 0%, #ff4b55 50%, var(--primary) 100%);
+}
+
+.scrolled {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 74px;
+  gap: 2rem;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 46px;
+  width: auto;
+  transition: opacity var(--transition-fast);
+}
+
+.logo:hover img {
+  opacity: 0.85;
+}
+
+/* Inline phone (desktop) */
+.phoneInline {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  transition: all var(--transition-fast);
+  margin-right: auto;
+}
+
+.phoneInline:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+/* Desktop Nav */
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navList {
+  display: flex;
+  gap: 0.25rem;
+  margin-right: 1.5rem;
+}
+
+.navLink {
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 8px 14px;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.navLink:hover {
+  color: var(--text-main);
+  background-color: var(--bg-light);
+}
+
+.navLink.active {
+  color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+/* Mobile Toggle */
+.mobileToggle {
+  display: none;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.hamburger {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: var(--text-main);
+  position: relative;
+  transition: background-color 0.2s;
+  border-radius: 2px;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-main);
+  border-radius: 2px;
+  transition: transform 0.3s, top 0.3s;
+  left: 0;
+}
+
+.hamburger::before { top: -6px; }
+.hamburger::after  { top: 6px; }
+
+.hamburger.open { background-color: transparent; }
+.hamburger.open::before { top: 0; transform: rotate(45deg); }
+.hamburger.open::after  { top: 0; transform: rotate(-45deg); }
+
+/* Mobile Nav Panel */
+.mobileNav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-main);
+  border-top: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xl);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.mobileNavOpen {
+  max-height: 600px;
+}
+
+.mobileNavList {
+  padding: 1rem 0;
+}
+
+.mobileNavLink {
+  display: flex;
+  align-items: center;
+  padding: 14px 24px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text-main);
+  border-left: 3px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.mobileNavLink:hover, .mobileActive {
+  color: var(--primary);
+  border-left-color: var(--primary);
+  background-color: var(--primary-light);
+}
+
+.mobileCta {
+  padding: 1rem 24px;
+  border-top: 1px solid var(--border-color);
+  margin-top: 0.5rem;
+}
+
+.mobileNavCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  transition: gap var(--transition-fast);
+}
+
+.mobileNavCta:hover {
+  gap: 1rem;
+}
+
+.mobileFooter {
+  padding: 1rem 24px 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.mobilePhone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .desktopNav { display: none; }
+  .phoneInline { display: none; }
+  .mobileToggle { display: flex; }
+  .mobileNav { display: block; }
+}
